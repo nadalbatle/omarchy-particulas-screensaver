@@ -329,7 +329,7 @@ void main() {
   offset = corner;
   p += along * corner.x * stretch.x + vec2(-along.y, along.x) * corner.y * stretch.y;
 
-  // Los siete colores del tema recorren la figura y la palabra de lado a lado.
+  // Los siete tonos del acento recorren la figura y la palabra de lado a lado.
   float h = mix(clamp(now.x / 1.25 + .5 + (r.z - .5) * .12, 0., 1.), at.x, q) * 6.;
   vec4 c = mix(c0, c1, clamp(h, 0., 1.));
   c = mix(c, c2, clamp(h - 1., 0., 1.));

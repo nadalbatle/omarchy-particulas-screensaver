@@ -1,6 +1,6 @@
 # Partículas
 
-A screensaver for [Omarchy](https://omarchy.org): 24,000 particles in your theme's colors gather into the Omarchy wordmark, scatter, and form a different figure every time.
+A screensaver for [Omarchy](https://omarchy.org): 24,000 particles in your theme's accent color gather into the Omarchy wordmark, scatter, and form a different figure every time.
 
 ![Partículas](preview.gif)
 
