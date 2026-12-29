@@ -45,11 +45,28 @@ None beyond Omarchy itself. It makes no network requests. The plugin runs one co
 
 - The figures are in `figure()` in `particulas.vert`, one branch each.
 - `letras.png` holds the point each particle flies to: the wordmark in the top half, the alien in the bottom half, one pixel per particle.
-- The plugin uses the compiled `.qsb` files. After editing a shader, rebuild them:
+- `Screensaver.qml` loads the compiled `.qsb` files, so rebuild them after editing a shader (see below).
+
+## Compiled shaders
+
+`particulas.vert.qsb` and `particulas.frag.qsb` are compiled from `particulas.vert` and `particulas.frag` in this repository, and from nothing else. [`build-shaders.sh`](build-shaders.sh) is the whole build: it runs Qt's `qsb --qt6` on each source.
+
+The shipped files were built with `qsb 6.12.1`, from Arch's `qt6-shadertools 6.12.1-1`. The output is reproducible, so you can check that they match their sources:
 
 ```bash
-for f in particulas.vert particulas.frag; do /usr/lib/qt6/bin/qsb --qt6 -o $f.qsb $f; done
+./build-shaders.sh --check
 ```
+
+It compiles both into a temporary folder, compares them byte for byte with the shipped files, and exits with an error if either differs. Another version of `qsb` may produce different bytes from the same source.
+
+| File | SHA-256 |
+|---|---|
+| `particulas.vert` | `53e0f63e5c938261143f005d038cdc3c56c8da7af7588cef20d55a9acba9e147` |
+| `particulas.vert.qsb` | `6245984dd7bdae51b3bc7c81aef0cf775db84e40cafa39880c1249fabdd80079` |
+| `particulas.frag` | `5bcd2b6da47713bbf2872a496e980efe2251cbaa9a19ff645868a77b2afd6600` |
+| `particulas.frag.qsb` | `7dffa233f1eeb487f00836d21b8df025065d805cc8f10c6be6ec8e30e62cd35e` |
+
+To rebuild them in place, run `./build-shaders.sh`. The script is only for development; neither the screensaver nor the plugin runs it.
 
 ## License
 
