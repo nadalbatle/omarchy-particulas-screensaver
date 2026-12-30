@@ -22,6 +22,9 @@ float gather(float t, float late) {
   return smoothstep(3.2, 6.8, c - late) * (1. - smoothstep(13., 16.6, c - late));
 }
 
+// En una pantalla estrecha o vertical, las figuras se encogen para caber a lo ancho.
+float fit() { return min(1., view.x / view.y / 1.5); }
+
 vec2 turn(vec2 p, float a) {
   float s = sin(a), c = cos(a);
   return vec2(c * p.x - s * p.y, s * p.x + c * p.y);
@@ -35,7 +38,7 @@ vec3 ball(vec4 r) {
 // Las veinticuatro figuras, una por ciclo. La altura de la pantalla mide 1; la z va
 // hacia dentro. Todo giro da vueltas enteras cada 240 s.
 vec3 figure(float which, float t, vec4 r, vec2 pixel) {
-  float a = TAU * r.x, s = t * TURN, half_wide = .5 * view.x / view.y;
+  float a = TAU * r.x, s = t * TURN, half_wide = .5 * view.x / view.y / fit();
   vec3 p;
   if (which < .5) {            // Remolino
     a += s * (6. + floor(r.z * 9.));
@@ -284,6 +287,7 @@ vec3 place(float t, vec4 r, vec2 home, vec2 pixel, float q) {
   // La figura cambia en el segundo 11 de cada ciclo, con la palabra formada.
   vec4 e = fract(r * vec4(157.31, 211.73, 97.17, 131.93) + r.yzwx);
   vec3 free = figure(floor(mod(t + 9., 480.) / 20.), t, e, pixel);
+  free.xy *= fit();
   // En la palabra: tiembla apenas y toda ella se mece, para no marcar la pantalla.
   vec2 word = home + .0012 * vec2(sin(t * TURN * 60. + r.x * TAU), cos(t * TURN * 72. + r.z * TAU));
   word += vec2(.03 * sin(t * TURN * 7.), .05 * sin(t * TURN * 5.) + .008 * sin(home.x * 4. - t * TURN * 48.));
@@ -326,6 +330,7 @@ void main() {
   speed *= step(speed, .25);
   vec2 along = speed > .0001 ? trail / speed : vec2(1., 0.);
   vec2 stretch = vec2(size + min(speed * .5, .03), size);
+  stretch *= max(fit(), .45);
   offset = corner;
   p += along * corner.x * stretch.x + vec2(-along.y, along.x) * corner.y * stretch.y;
 

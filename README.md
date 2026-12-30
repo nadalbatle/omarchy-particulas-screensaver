@@ -6,7 +6,9 @@ A screensaver for [Omarchy](https://omarchy.org): 24,000 particles in your theme
 
 There are 24 figures, one every 20 seconds: a whirl, Saturn, a double helix, a trefoil knot, a sea, a spiral galaxy, a beating heart, a torus, infinity, nested cubes, a tornado, a flower, an atom, a butterfly, an hourglass, fireworks, a jellyfish, a Möbius strip, a Christmas tree, a star, a globe, a pixel alien, a cup of coffee and a rocket. The whole tour takes eight minutes and repeats without a seam.
 
-Everything moves in one vertex shader, so the CPU has next to nothing to do. On an M1 at 4K a frame takes the GPU about 2 ms, at 30 frames a second.
+Everything moves in one vertex shader, so the CPU has next to nothing to do. On an M1 it uses about 2% of one CPU core.
+
+It adapts to the computer: it starts at 60 frames a second, counts the frames that really reach the screen, and steps down to 30 and then 24 if the machine can't keep up. It also fits any display: figures shrink to fit narrow and portrait ones, and the widest ones stretch across ultrawides.
 
 ## Install as your screensaver (recommended)
 
@@ -61,8 +63,8 @@ It compiles both into a temporary folder, compares them byte for byte with the s
 
 | File | SHA-256 |
 |---|---|
-| `particulas.vert` | `53e0f63e5c938261143f005d038cdc3c56c8da7af7588cef20d55a9acba9e147` |
-| `particulas.vert.qsb` | `6245984dd7bdae51b3bc7c81aef0cf775db84e40cafa39880c1249fabdd80079` |
+| `particulas.vert` | `49a14c7ec71b63ebf48446b206f99647567d6e746be2e73487201552fd1bdeac` |
+| `particulas.vert.qsb` | `3ad7ef8e11009a945ccab645028164dce2935af6a13d4131aaf2bcf482bc60c2` |
 | `particulas.frag` | `5bcd2b6da47713bbf2872a496e980efe2251cbaa9a19ff645868a77b2afd6600` |
 | `particulas.frag.qsb` | `7dffa233f1eeb487f00836d21b8df025065d805cc8f10c6be6ec8e30e62cd35e` |
 

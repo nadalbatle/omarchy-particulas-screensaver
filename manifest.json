@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.nadalbatle.particulas",
   "name": "Partículas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "nadalbatle",
   "license": "MIT",
   "description": "A screensaver of 24,000 GPU particles in your theme's accent color that gather into the Omarchy wordmark and scatter into 24 different figures",

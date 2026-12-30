@@ -7,9 +7,38 @@ Item {
 
   property real time: 0
   property var colors: ({})
-  property int fps: 30
+  // Empieza a 60 imágenes por segundo y, si el equipo no llega, baja hasta que va fluido.
+  property int level: 2
+  property int fps: [24, 30, 60][level]
   // Todo se repite cada ocho minutos, sin salto.
   readonly property real clock: time % 480
+
+  // Cuenta las imágenes que salen de verdad, sin pedir ninguna.
+  Connections {
+    target: root.Window.window
+    function onFrameSwapped() { pace.frames++ }
+  }
+
+  Timer {
+    id: pace
+
+    property int frames: 0
+    property int slow: 0
+
+    interval: 2000
+    repeat: true
+    running: root.level > 0
+    onTriggered: {
+      // Sin ninguna imagen, la pantalla está apagada: eso no es ir lento. Hacen falta
+      // dos medidas malas seguidas, para no bajar por un tirón suelto.
+      slow = frames > 0 && frames < root.fps * interval / 1000 * .65 ? slow + 1 : 0
+      frames = 0
+      if (slow > 1) {
+        slow = 0
+        root.level--
+      }
+    }
+  }
 
   Rectangle {
     anchors.fill: parent
