@@ -5,7 +5,7 @@ layout(location = 0) out vec4 fragColor;
 layout(std140, binding = 0) uniform buf {
   mat4 qt_Matrix;
   float qt_Opacity;
-  vec4 c0, c1, c2, c3, c4, c5, c6;
+  vec4 accent, shine;
   vec2 view;
   float clock, first;
 };

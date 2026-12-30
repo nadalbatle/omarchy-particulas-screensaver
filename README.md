@@ -63,10 +63,10 @@ It compiles both into a temporary folder, compares them byte for byte with the s
 
 | File | SHA-256 |
 |---|---|
-| `particulas.vert` | `49a14c7ec71b63ebf48446b206f99647567d6e746be2e73487201552fd1bdeac` |
-| `particulas.vert.qsb` | `3ad7ef8e11009a945ccab645028164dce2935af6a13d4131aaf2bcf482bc60c2` |
-| `particulas.frag` | `5bcd2b6da47713bbf2872a496e980efe2251cbaa9a19ff645868a77b2afd6600` |
-| `particulas.frag.qsb` | `7dffa233f1eeb487f00836d21b8df025065d805cc8f10c6be6ec8e30e62cd35e` |
+| `particulas.vert` | `19bc522c43ced8c1387971065a293b7dd8b0bd58ad6b85f3e5121da6598620ea` |
+| `particulas.vert.qsb` | `0cae81af444f6775401c929587083021f77d6a679b13a3c1966d938981e6f3d5` |
+| `particulas.frag` | `e28d6a2d224b95ce1085eef093ae9e439c6fe57d8a1c3285be779f04f6fafcbe` |
+| `particulas.frag.qsb` | `74224b0017ea80b44d3209ea6cc37ac14d3772e2d8de559d7f807eb53e2ab066` |
 
 To rebuild them in place, run `./build-shaders.sh`. The script is only for development; neither the screensaver nor the plugin runs it.
 
